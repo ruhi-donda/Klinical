@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Klinical</title>
+
+  <!-- Soft, friendly font -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Page layout + background */
+    body {
+      background: linear-gradient(135deg, #f8f6f3 0%, #f2ece8 100%);
+      color: #3a3a3a;
+      font-family: 'Nunito', sans-serif;
+      max-width: 700px;
+      margin: 4rem auto;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.35rem;
+      color: #333;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.98rem;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Divider under title */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background-color: #b4c7c9;
+      border-radius: 999px;
+      margin: 0.3rem auto 1.8rem auto;
+      opacity: 0.7;
+    }
+
+    /* Disclaimer box */
+    #disclaimer {
+      font-size: 0.85rem;
+      color: #666;
+      background: #faf9f8;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Form + inputs */
+    form {
+      margin-bottom: 1rem;
+    }
+
+    textarea {
+      width: 100%;
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      background: #ffffff;
+      transition: all 0.25s ease;
+      resize: vertical;
+      min-height: 120px;
+      font-size: 0.98rem;
+      color: #333;
+    }
+
+    textarea::placeholder {
+      color: #aaa;
+    }
+
+    textarea:focus {
+      border-color: #b4c7c9;
+      box-shadow: 0 0 0 3px rgba(180, 199, 201, 0.18);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 0.8rem;
+      padding: 0.85rem 1rem;
+      border-radius: 999px;
+      border: none;
+      background: #b4c7c9;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #a2b7b9;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.10);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Results */
+    #results {
+      margin-top: 1.5rem;
+    }
+
+    .result {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid #f0ece7;
+    }
+
+    .result h3 {
+      margin: 0 0 0.35rem 0;
+      font-size: 1.05rem;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .result p {
+      margin: 0.15rem 0;
+      font-size: 0.92rem;
+      color: #555;
+      text-align: left;
+    }
+
+    .result a {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.9rem;
+      color: #6c8b90;
+      text-decoration: none;
+    }
+
+    .result a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>Klinical</h1>
+  <div class="divider"></div>
+  <p class="subtitle">
+    A gentle space to explore clinical trials in clear, simple language.
+  </p>
+
+  <div id="disclaimer">
+    <strong>Privacy note:</strong>
+    Please do not include your name, exact date of birth, address, phone number, email,
+    or any other identifying details. Klinical uses public data sources and does not
+    store personal health information.
+  </div>
+
+  <form id="form">
+    <textarea id="query" placeholder="For example: 
+I’m a 45-year-old woman with metastatic breast cancer near New Brunswick, NJ. 
+No prior chemo, non-smoker, hoping to see options that might help with treatment costs.">
+    </textarea>
+    <button type="submit">Find trials</button>
+  </form>
+
+  <div id="results"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
